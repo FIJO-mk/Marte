@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Base Marte 2045</title>
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b0f14;
+            color: #e6edf3;
+        }
+
+        .panel {
+            width: 750px;
+            padding: 40px;
+            border-radius: 20px;
+            background: #161b22;
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #8b949e;
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #0d1117;
+            border-radius: 10px;
+        }
+
+        .info div {
+            text-align: center;
+            flex: 1;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #238636;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #2ea043;
+            transform: scale(1.05);
+        }
+
+        .terminal {
+            background: black;
+            padding: 15px;
+            height: 180px;
+            overflow-y: auto;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border: 1px solid #30363d;
+        }
+
+        .linea {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="panel">
+        <h1>🚀 BASE MARTE 2045</h1>
+        <p>Sistema de Control Central</p>
+
+        <div class="info">
+            <div>👤 Usuario<br><b id="usuario">mederick</b></div>
+            <div>🏅 Rango<br><b>Comandante</b></div>
+            <div>💰 Créditos<br><b id="dinero">---</b></div>
+        </div>
+
+        <div class="botones">
+            <button onclick="accion('perfil')">👤 Ver perfil</button>
+            <button onclick="accion('mision')">🚀 Simular misión</button>
+            <button onclick="accion('tienda')">🛒 Abrir tienda</button>
+            <button onclick="accion('sistema')">🧠 Estado sistema</button>
+            <button onclick="accion('alerta')">⚠️ Alerta</button>
+            <button onclick="accion('hack')">💻 Modo debug</button>
+        </div>
+        <div id="contenido" style="background:#0d1117; padding:20px; border-radius:10px; margin-bottom:20px;">
+            <h2>Panel principal</h2>
+            <p>Selecciona una opción para ver información.</p>
+        </div>
+
+        <div class="terminal" id="terminal">
+            <div class="linea">> Sistema iniciado correctamente...</div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        function formatearDinero(valor) {
+            valor = parseInt(valor);
+
+            if (valor >= 1000000000) {
+                return (valor / 1000000000).toFixed(1) + "B";
+            } else if (valor >= 1000000) {
+                return (valor / 1000000).toFixed(1) + "M";
+            } else if (valor >= 1000) {
+                return (valor / 1000).toFixed(1) + "K";
+            }
+            return valor;
+        }
+        const usuario = params.get("usuario") || "Desconocido";
+
+        document.getElementById("usuario").innerText = usuario;
+
+        const dinero = params.get("dinero") || "0";
+        const rol = params.get("rol") || "desconocido";
+        if (rol === "supremo") {
+            document.getElementById("usuario").style.color = "red";
+        }
+
+        document.getElementById("dinero").innerText = formatearDinero(dinero);
+        document.querySelector(".info div:nth-child(2) b").innerText = rol;
+
+        const contenido = document.getElementById("contenido");
+
+        function escribir(mensaje) {
+            const terminal = document.getElementById("terminal");
+            const linea = document.createElement("div");
+            linea.className = "linea";
+            linea.innerText = "> " + mensaje;
+            terminal.appendChild(linea);
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function accion(tipo) {
+
+            switch (tipo) {
+
+                case "perfil":
+                    contenido.innerHTML = `
+                    <h2>👤 Perfil</h2>
+                    <p><b>Usuario:</b> ${usuario}</p>
+                    <p><b>Rango:</b> ${rol}</p>
+                    <p><b>Créditos:</b> ${dinero}</p>
+                `;
+                    escribir("Perfil cargado correctamente.");
+                    break;
+
+                case "mision":
+                    contenido.innerHTML = `
+                    <h2>🚀 Misión</h2>
+                    <p>Estado: Preparando exploración...</p>
+                    <p>Destino: Marte Sector A-21</p>
+                    <button onclick="iniciarMision()">Iniciar</button>
+                `;
+                    escribir("Misión lista.");
+                    break;
+
+                case "tienda":
+                    contenido.innerHTML = `
+                    <h2>🛒 Tienda</h2>
+                    <p>Rangos disponibles:</p>
+                    <ul>
+                        <li>Usuario - 200 créditos</li>
+                        <li>Ingeniero - 500 créditos</li>
+                        <li>Comandante - 1000 créditos</li>
+                        <li>Supremo - 10000000 créditos</li>
+                    </ul>
+                `;
+                    escribir("Tienda abierta.");
+                    break;
+
+                case "sistema":
+                    contenido.innerHTML = `
+                    <h2>🧠 Sistema</h2>
+                    <p>✔ Oxígeno estable</p>
+                    <p>✔ Energía al 100%</p>
+                    <p>✔ Comunicaciones activas</p>
+                `;
+                    escribir("Chequeo completado.");
+                    break;
+
+                case "alerta":
+                    contenido.innerHTML = `
+                    <h2>⚠️ Alerta</h2>
+                    <p style="color:red;">Tormenta solar detectada</p>
+                `;
+                    escribir("Alerta activada.");
+                    break;
+
+                case "hack":
+                    contenido.innerHTML = `
+                    <h2>💻 Modo Debug</h2>
+                    <p>Acceso avanzado concedido</p>
+                    <p>Usuario: ${usuario}</p>
+                `;
+                    escribir("Modo desarrollador activo.");
+                    break;
+            }
+        }
+
+        function iniciarMision() {
+            contenido.innerHTML = `
+            <h2>🚀 Misión en curso</h2>
+            <p>Explorando Marte...</p>
+        `;
+            escribir("Misión iniciada.");
+        }
+    </script>
+
+</body>
+
+</html>

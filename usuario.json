@@ -1,0 +1,13 @@
+{
+    "mederick": {
+        "pin": 2680,
+        "rol": "supremo",
+        "dinero": 301051563000,
+        "ultimo_pago": 1775493866
+    },
+    "tester": {
+        "pin": 1234,
+        "rol": "comandante",
+        "dinero": 900
+    }
+}
